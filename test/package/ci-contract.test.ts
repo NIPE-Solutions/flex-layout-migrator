@@ -140,7 +140,7 @@ describe('continuous integration', () => {
 
     expect(workflow.jobs.website).toEqual({
       name: 'website',
-      'runs-on': 'ubuntu-latest',
+      'runs-on': "${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}",
       steps: [
         { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' },
         {
@@ -182,7 +182,7 @@ describe('continuous integration', () => {
 
     expect(workflow.jobs.benchmark).toEqual({
       name: 'architecture benchmark',
-      'runs-on': 'ubuntu-latest',
+      'runs-on': "${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}",
       steps: [
         { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' },
         {

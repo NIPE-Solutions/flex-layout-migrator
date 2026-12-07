@@ -11,7 +11,7 @@ permissions:
 jobs:
   quality:
     name: quality
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -23,7 +23,7 @@ jobs:
       - run: npm run typecheck
   test:
     name: test
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
@@ -37,7 +37,7 @@ jobs:
         with: { name: coverage, path: coverage, if-no-files-found: error }
   package:
     name: package
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -48,7 +48,7 @@ jobs:
       - run: npm run package:check
   benchmark:
     name: architecture benchmark
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -61,7 +61,7 @@ jobs:
         with: { name: architecture-benchmark, path: architecture-benchmark.json, if-no-files-found: error }
   website:
     name: website
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -72,7 +72,7 @@ jobs:
       - run: npm run verify:website
   runtime-compatibility:
     name: runtime Node ${{ matrix.node }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -93,7 +93,7 @@ jobs:
   dependency-review:
     name: dependency-review
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
