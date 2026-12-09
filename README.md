@@ -17,7 +17,7 @@ Check the [compatibility matrix](https://angular-flex-layout-codemod.nipesolutio
 
 ## Requirements and installation
 
-Node.js 22.12 or newer is required (tested on Node 22 and 24). This can differ from your legacy Angular build runtime: the CLI reads source without loading application dependencies. Install an exact development dependency to retain the reviewed version in your manifest and lockfile:
+Node.js 22.12 or newer is required (tested on Node 22, 24, and 26). This can differ from your legacy Angular build runtime: the CLI reads source without loading application dependencies. Install an exact development dependency to retain the reviewed version in your manifest and lockfile:
 
 ```bash
 npm install --save-dev --save-exact @nipe-solutions/flex-layout-codemod
