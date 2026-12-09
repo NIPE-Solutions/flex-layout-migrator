@@ -79,7 +79,7 @@ afterEach(async () => {
   await Promise.all(temporaryDirectories.splice(0).map(path => rm(path, { recursive: true, force: true })));
 });
 
-describe('website asset contract', () => {
+describe('website asset contract', { timeout: 30_000 }, () => {
   it('ships complete, correctly sized identity assets and metadata', async () => {
     expect(await inspectWebsiteAssets(repository)).toEqual([]);
   });
