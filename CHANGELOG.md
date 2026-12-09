@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+### Patch Changes
+
+- a097ee7: Update the gitignore matcher used during file discovery to ignore 7.0.17.
+
 ## 2.0.1
 
 ### Patch Changes
