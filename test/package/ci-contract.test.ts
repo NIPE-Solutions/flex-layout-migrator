@@ -20,7 +20,7 @@ describe('continuous integration', () => {
         steps: [
           { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' },
           {
-            uses: 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+            uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
             with: { 'node-version': 24 },
           },
           { run: 'npm install --global npm@11.19.0' },
@@ -74,7 +74,7 @@ describe('continuous integration', () => {
             run: 'git fetch --no-tags origin 41c0714bca3ec09470e25efde0f30b6bc96cc0ac 92f720211a04563bd4216b90e52b9a7a230c048b',
           },
           {
-            uses: 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+            uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
             with: {
               'node-version': 24,
               'package-manager-cache': false,
@@ -144,7 +144,7 @@ describe('continuous integration', () => {
       steps: [
         { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' },
         {
-          uses: 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+          uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
           with: { 'node-version': 24, cache: 'npm' },
         },
         { run: 'npm install --global npm@11.19.0' },
@@ -186,7 +186,7 @@ describe('continuous integration', () => {
       steps: [
         { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' },
         {
-          uses: 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+          uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
           with: { 'node-version': 24, cache: 'npm' },
         },
         { run: 'npm install --global npm@11.19.0' },

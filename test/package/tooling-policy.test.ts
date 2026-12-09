@@ -20,9 +20,9 @@ describe('local quality tooling', () => {
       ),
     );
 
-    expect(pkg.dependencies.ignore).toBe('5.2.4');
+    expect(pkg.dependencies.ignore).toBe('7.0.17');
     expect(lock.packages[''].dependencies).toEqual(pkg.dependencies);
-    expect(lock.packages['node_modules/ignore']?.version).toBe('5.2.4');
+    expect(lock.packages['node_modules/ignore']?.version).toBe('7.0.17');
     expect(pkg.devDependencies).not.toHaveProperty('ignore');
   });
 });
