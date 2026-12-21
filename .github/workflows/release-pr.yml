@@ -21,7 +21,7 @@ jobs:
       - run: npm install --global npm@11.19.0
       - run: npm ci
       - run: node scripts/prepare-changesets-action.mjs
-      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a
         with:
           version-script: npm run release:version
           pr-title: 'chore: version packages'
